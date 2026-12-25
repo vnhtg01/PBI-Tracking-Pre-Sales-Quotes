@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../IT4Logs_suivi_devis.SemanticModel"
+    }
+  }
+}

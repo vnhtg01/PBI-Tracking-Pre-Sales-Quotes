@@ -18,6 +18,16 @@ API JSON simulée (objectifs des commerciaux) ─┘
 
 Les jobs Talend ne sont **pas** dans ce dépôt : les règles de transformation entre les sources et le DWH ne peuvent pas y être vérifiées.
 
+## Tableau de bord sans Power BI
+
+[dashboard/index.html](dashboard/index.html) reproduit les pages du rapport avec des filtres interactifs. C'est un seul fichier, sans serveur ni dépendance : l'ouvrir dans un navigateur.
+
+## Projet Power BI (PBIP)
+
+Ouvrir `pbip/IT4Logs_suivi_devis.pbip` avec Power BI Desktop (Windows), puis cliquer sur **Actualiser**. Les données sont intégrées au modèle : aucune base n'est nécessaire.
+
+Ce projet est **généré** à partir du `.pbix` par un script et n'a pas encore été ouvert dans Power BI Desktop. Différences avec le `.pbix` : sources PostgreSQL et Excel remplacées par un instantané des données, tables de dates automatiques retirées.
+
 ## Par où commencer (humains et assistants IA)
 
 Les fichiers `.pbix`, `.xlsx` et `.jpg` sont binaires. Leur contenu utile est décrit en texte ici :
@@ -30,7 +40,9 @@ Les fichiers `.pbix`, `.xlsx` et `.jpg` sont binaires. Leur contenu utile est d�
 | [powerbi/measures.dax](powerbi/measures.dax) | Mesures et table calculée DAX |
 | [powerbi/model.md](powerbi/model.md) | Relations et colonnes du modèle |
 | [powerbi/power_query.m](powerbi/power_query.m) | Requêtes Power Query |
-| [scripts/extract_model.py](scripts/extract_model.py) | Régénère `powerbi/` après une modification du `.pbix` |
+| [pbip/IT4Logs_suivi_devis.SemanticModel/model.bim](pbip/IT4Logs_suivi_devis.SemanticModel/model.bim) | Modèle complet en JSON, avec les données |
+| [pbip/IT4Logs_suivi_devis.Report/report.json](pbip/IT4Logs_suivi_devis.Report/report.json) | Pages et visuels du rapport |
+| [scripts/](scripts/) | Régénèrent `powerbi/`, `pbip/` et `dashboard/` après une modification du `.pbix` |
 
 ## Fichiers du projet
 

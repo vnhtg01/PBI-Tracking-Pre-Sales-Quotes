@@ -1,0 +1,853 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "fr-FR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Client",
+        "columns": [
+          {
+            "name": "nom_client",
+            "dataType": "string",
+            "sourceColumn": "nom_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ville_client",
+            "dataType": "string",
+            "sourceColumn": "ville_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "etat_client",
+            "dataType": "string",
+            "sourceColumn": "etat_client",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_client_src",
+            "dataType": "int64",
+            "sourceColumn": "id_client_src",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "id_client",
+            "dataType": "int64",
+            "sourceColumn": "id_client",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Client",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [nom_client = text, ville_client = text, etat_client = text, id_client_src = Int64.Type, id_client = Int64.Type], {",
+                "        {\"Lumber Inc\", \"Stockton\", \"California\", 15, 333},",
+                "        {\"Ready Mat\", \"Tracy\", \"California\", 12, 334},",
+                "        {\"Deco Addict\", \"Pleasant Hill\", \"California\", 10, 335},",
+                "        {\"Wood Corner\", \"Turlock\", \"California\", 9, 336},",
+                "        {\"FR Company\", \"Rennes\", \"Bretagne\", 41, 337},",
+                "        {\"Edith Sanchez\", \"Tracy\", \"California\", 25, 338},",
+                "        {\"Gemini Furniture\", \"Fairfield\", \"California\", 11, 339},",
+                "        {\"The Jackson Group\", \"Tracy\", \"California\", 13, 340},",
+                "        {\"Nicole Ford\", \"Fremont\", \"California\", 27, 341},",
+                "        {\"Azure Interior\", \"Fremont\", \"California\", 14, 342},",
+                "        {\"Brandon Freeman\", \"Fremont\", \"California\", 26, 343},",
+                "        {\"Crédit agricole Payment services\", \"Ancón\", \"Lima\", 50, 344}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Commerciale",
+        "columns": [
+          {
+            "name": "pourcentage_objectif",
+            "dataType": "int64",
+            "sourceColumn": "pourcentage_objectif",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "nom_commercial",
+            "dataType": "string",
+            "sourceColumn": "nom_commercial",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "profil",
+            "dataType": "string",
+            "sourceColumn": "profil",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_commerciale",
+            "dataType": "int64",
+            "sourceColumn": "id_commerciale",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "id_commercial_src",
+            "dataType": "int64",
+            "sourceColumn": "id_commercial_src",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Commerciale",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [pourcentage_objectif = Int64.Type, nom_commercial = text, profil = text, id_commerciale = Int64.Type, id_commercial_src = Int64.Type], {",
+                "        {64, \"Malika\", \"senior\", 41, 52},",
+                "        {68, \"Moise\", \"senior\", 42, 42},",
+                "        {54, \"Olympia\", \"junior\", 43, 46},",
+                "        {70, \"Vinh\", \"junior\", 44, 45}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "columns": [
+          {
+            "name": "id_date",
+            "dataType": "int64",
+            "sourceColumn": "id_date",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "id_devis",
+            "dataType": "int64",
+            "sourceColumn": "id_devis",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "date_de_creation",
+            "dataType": "dateTime",
+            "sourceColumn": "date_de_creation",
+            "summarizeBy": "none",
+            "formatString": "Long Date"
+          },
+          {
+            "name": "date_de_validation",
+            "dataType": "dateTime",
+            "sourceColumn": "date_de_validation",
+            "summarizeBy": "none",
+            "formatString": "Long Date"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [id_date = Int64.Type, id_devis = Int64.Type, date_de_creation = date, date_de_validation = date], {",
+                "        {8651, 104, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8652, 103, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8653, 102, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8654, 101, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8655, 100, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8656, 99, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8657, 98, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8658, 97, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8659, 96, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8660, 95, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8661, 94, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8662, 93, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8663, 81, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8664, 79, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8665, 78, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8666, 77, #date(2025, 4, 12), #date(2025, 4, 12)},",
+                "        {8667, 76, #date(2025, 4, 9), #date(2025, 4, 9)},",
+                "        {8668, 75, #date(2025, 4, 9), #date(2025, 4, 9)},",
+                "        {8669, 74, #date(2025, 4, 9), #date(2025, 4, 9)},",
+                "        {8670, 73, #date(2025, 4, 9), #date(2025, 4, 9)},",
+                "        {8671, 72, #date(2025, 4, 9), #date(2025, 4, 9)},",
+                "        {8672, 71, #date(2025, 4, 9), #date(2025, 4, 9)},",
+                "        {8673, 70, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8674, 69, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8675, 68, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8676, 67, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8677, 66, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8678, 65, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8679, 64, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8680, 63, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8681, 61, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8682, 60, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8683, 59, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8684, 58, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8685, 57, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8686, 56, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8687, 55, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8688, 54, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8689, 53, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8690, 52, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8691, 51, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8692, 50, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8693, 49, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8694, 48, #date(2025, 4, 2), #date(2025, 4, 2)},",
+                "        {8695, 44, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8696, 43, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8697, 42, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8698, 41, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8699, 40, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8700, 39, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8701, 38, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8702, 37, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8703, 36, #date(2025, 3, 28), #date(2025, 3, 28)},",
+                "        {8704, 35, #date(2025, 3, 28), #date(2025, 4, 2)},",
+                "        {8705, 34, #date(2025, 3, 28), #date(2025, 3, 28)}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Delais_traitement_devis",
+            "expression": [
+              "IF(AVERAGE('Date'[date_de_validation]) - AVERAGE('Date'[date_de_creation]) < 1, \"dans la journée\", AVERAGE('Date'[date_de_validation]) - AVERAGE('Date'[date_de_creation]))"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Faits_devis",
+        "columns": [
+          {
+            "name": "id_client",
+            "dataType": "int64",
+            "sourceColumn": "id_client",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "id_produit",
+            "dataType": "int64",
+            "sourceColumn": "id_produit",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "montant_total_ht",
+            "dataType": "int64",
+            "sourceColumn": "montant_total_ht",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "montant_total_ttc",
+            "dataType": "int64",
+            "sourceColumn": "montant_total_ttc",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "id_statut",
+            "dataType": "int64",
+            "sourceColumn": "id_statut",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "id_fait",
+            "dataType": "int64",
+            "sourceColumn": "id_fait",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "id_devis",
+            "dataType": "int64",
+            "sourceColumn": "id_devis",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "id_date",
+            "dataType": "int64",
+            "sourceColumn": "id_date",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "id_commerciale",
+            "dataType": "int64",
+            "sourceColumn": "id_commerciale",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Faits_devis",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [id_client = Int64.Type, id_produit = Int64.Type, montant_total_ht = Int64.Type, montant_total_ttc = Int64.Type, id_statut = Int64.Type, id_fait = Int64.Type, id_devis = Int64.Type, id_date = Int64.Type, id_commerciale = Int64.Type], {",
+                "        {333, 75, 15000, 18000, 6348, 6467, 104, 8651, 41},",
+                "        {333, 76, 1600, 1920, 6349, 6468, 103, 8652, 41},",
+                "        {333, 77, 20000, 24000, 6350, 6471, 102, 8653, 41},",
+                "        {333, 78, 54000, 64800, 6351, 6476, 101, 8654, 41},",
+                "        {334, 75, 50, 60, 6352, 6479, 100, 8655, 41},",
+                "        {335, 76, 600, 720, 6353, 6480, 99, 8656, 41},",
+                "        {335, 75, 50, 60, 6354, 6481, 98, 8657, 41},",
+                "        {335, 79, 4200, 5040, 6355, 6482, 97, 8658, 41},",
+                "        {336, 80, 22500, 27000, 6356, 6483, 96, 8659, 41},",
+                "        {336, 79, 30000, 36000, 6357, 6489, 95, 8660, 41},",
+                "        {336, 76, 1600, 1920, 6358, 6490, 94, 8661, 41},",
+                "        {336, 75, 9000, 10800, 6359, 6493, 93, 8662, 41},",
+                "        {337, 75, 500, 600, 6360, 6494, 81, 8663, 41},",
+                "        {338, 77, 6500, 7800, 6361, 6495, 79, 8664, 41},",
+                "        {339, 76, 2100, 2520, 6362, 6498, 78, 8665, 41},",
+                "        {339, 75, 2000, 2400, 6363, 6500, 77, 8666, 41},",
+                "        {340, 77, 17600, 21120, 6364, 6501, 76, 8667, 42},",
+                "        {340, 77, 30400, 36480, 6365, 6502, 75, 8668, 42},",
+                "        {340, 76, 4000, 4800, 6366, 6506, 74, 8669, 42},",
+                "        {340, 76, 2400, 2880, 6367, 6507, 73, 8670, 42},",
+                "        {340, 75, 600, 720, 6368, 6517, 72, 8671, 42},",
+                "        {340, 75, 40, 48, 6369, 6518, 71, 8672, 42},",
+                "        {335, 76, 600, 720, 6370, 6519, 70, 8673, 43},",
+                "        {339, 80, 52000, 62400, 6371, 6520, 69, 8674, 43},",
+                "        {341, 80, 7150, 7150, 6372, 6526, 68, 8675, 43},",
+                "        {342, 78, 49500, 59400, 6373, 6529, 67, 8676, 43},",
+                "        {343, 77, 3600, 4320, 6374, 6532, 66, 8677, 43},",
+                "        {341, 79, 27000, 32400, 6375, 6534, 65, 8678, 43},",
+                "        {344, 76, 600, 720, 6376, 6536, 64, 8679, 43},",
+                "        {341, 76, 50, 60, 6377, 6537, 63, 8680, 43},",
+                "        {335, 76, 12000, 14400, 6378, 6538, 61, 8681, 44},",
+                "        {339, 78, 45000, 54000, 6379, 6539, 60, 8682, 44},",
+                "        {342, 80, 8000, 9600, 6380, 6541, 59, 8683, 44},",
+                "        {339, 79, 13000, 15600, 6381, 6543, 58, 8684, 44},",
+                "        {342, 79, 17000, 20400, 6382, 6544, 57, 8685, 44},",
+                "        {339, 75, 12900, 15480, 6383, 6545, 56, 8686, 44},",
+                "        {342, 75, 9000, 10800, 6384, 6546, 55, 8687, 44},",
+                "        {340, 75, 3000, 3600, 6385, 6547, 54, 8688, 44},",
+                "        {342, 79, 16000, 19200, 6386, 6549, 53, 8689, 44},",
+                "        {339, 79, 30000, 36000, 6387, 6550, 52, 8690, 44},",
+                "        {339, 78, 18000, 21600, 6388, 6551, 51, 8691, 44},",
+                "        {342, 77, 16000, 19200, 6389, 6554, 50, 8692, 44},",
+                "        {342, 77, 32000, 38400, 6390, 6556, 49, 8693, 44},",
+                "        {342, 76, 19200, 23040, 6391, 6557, 48, 8694, 44},",
+                "        {344, 79, 16150, 19380, 6392, 6559, 44, 8695, 42},",
+                "        {344, 79, 14450, 17340, 6393, 6560, 43, 8696, 42},",
+                "        {344, 78, 16800, 20160, 6394, 6561, 42, 8697, 42},",
+                "        {344, 80, 30400, 36480, 6395, 6563, 41, 8698, 42},",
+                "        {344, 80, 29600, 35520, 6396, 6565, 40, 8699, 42},",
+                "        {344, 77, 7200, 8640, 6397, 6567, 39, 8700, 42},",
+                "        {344, 77, 9000, 10800, 6398, 6570, 38, 8701, 42},",
+                "        {344, 76, 2100, 2520, 6399, 6573, 37, 8702, 42},",
+                "        {344, 76, 700, 840, 6400, 6575, 36, 8703, 42},",
+                "        {344, 75, 40, 48, 6401, 6577, 35, 8704, 42},",
+                "        {344, 75, 80, 96, 6402, 6578, 34, 8705, 42}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Nombre_devis",
+            "expression": [
+              "COUNT('Faits_devis'[id_devis])"
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Moyenne_devis",
+            "expression": [
+              "AVERAGE(Faits_devis[montant_total_ttc])"
+            ]
+          },
+          {
+            "name": "Taux_Conversion_Client",
+            "expression": [
+              "VAR t = DIVIDE(",
+              "    CALCULATE(COUNTROWS(Faits_devis), Statut_devis[libelle_statut] = \"Accepté\"),",
+              "    CALCULATE(COUNTROWS(Faits_devis))",
+              ")",
+              "RETURN COALESCE(t, 0)"
+            ],
+            "formatString": "0.0 %;-0.0 %;0.0 %"
+          },
+          {
+            "name": "Taux_Taxe_Moyenne",
+            "expression": [
+              "(SUM(Faits_devis[montant_total_ttc]) - SUM(Faits_devis[montant_total_ht]))/SUM(Faits_devis[montant_total_ttc])"
+            ],
+            "formatString": "0.0 %;-0.0 %;0.0 %"
+          },
+          {
+            "name": "Taux_Prospect",
+            "expression": [
+              "VAR t = DIVIDE(",
+              "    CALCULATE(COUNTROWS(Faits_devis), Statut_devis[libelle_statut] = \"Brouillon\"),",
+              "    CALCULATE(COUNTROWS(Faits_devis))",
+              ")",
+              "RETURN COALESCE(t, 0)"
+            ],
+            "formatString": "0.0 %;-0.0 %;0.0 %"
+          },
+          {
+            "name": "Taux_NO_GO",
+            "expression": [
+              "VAR t = DIVIDE(",
+              "    CALCULATE(COUNTROWS(Faits_devis), Statut_devis[libelle_statut] = \"Annulé\"),",
+              "    CALCULATE(COUNTROWS(Faits_devis))",
+              ")",
+              "RETURN COALESCE(t, 0)"
+            ],
+            "formatString": "0.0 %;-0.0 %;0.0 %"
+          },
+          {
+            "name": "CLV_estimation",
+            "expression": [
+              "CALCULATE(",
+              "    SUM(Faits_devis[montant_total_ttc]),",
+              "    Statut_devis[libelle_statut] = \"Brouillon\"",
+              ")"
+            ],
+            "formatString": "0"
+          }
+        ]
+      },
+      {
+        "name": "Image_commerciale",
+        "columns": [
+          {
+            "name": "Nom_commerciale",
+            "dataType": "string",
+            "sourceColumn": "Nom_commerciale",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lien d'image",
+            "dataType": "string",
+            "sourceColumn": "Lien d'image",
+            "summarizeBy": "none",
+            "dataCategory": "ImageUrl"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Image_commerciale",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Nom_commerciale = text, #\"Lien d'image\" = text], {",
+                "        {\"Vinh\", \"https://i.imgur.com/jZeHGlJ.png\"},",
+                "        {\"Moise\", \"https://i.imgur.com/FFE10Qt.png\"},",
+                "        {\"Olympia\", \"https://i.imgur.com/N8eH77f.png\"},",
+                "        {\"Malika\", \"https://i.imgur.com/tLKm2iv.png\"}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Image_defaut",
+        "columns": [
+          {
+            "name": "Nom_commerciale",
+            "dataType": "string",
+            "sourceColumn": "Nom_commerciale",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lien d'image",
+            "dataType": "string",
+            "sourceColumn": "Lien d'image",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Image_defaut",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Nom_commerciale = text, #\"Lien d'image\" = text], {",
+                "        {\"ParDefaut\", \"https://i.imgur.com/C4OXeGN.png\"}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Photo_commerciale",
+        "columns": [
+          {
+            "name": "Nom_commerciale",
+            "dataType": "string",
+            "sourceColumn": "Image_commerciale[Nom_commerciale]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true,
+            "isDataTypeInferred": true
+          },
+          {
+            "name": "Lien d'image",
+            "dataType": "string",
+            "sourceColumn": "Image_commerciale[Lien d'image]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "dataCategory": "ImageUrl"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Photo_commerciale",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "UNION(",
+                "    Image_commerciale,",
+                "    Image_defaut",
+                ")"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Photo_commerciale",
+            "expression": [
+              "VAR Photo_selectionee = SELECTEDVALUE(Image_commerciale[Nom_commerciale])",
+              "RETURN",
+              "IF(",
+              "    NOT ISBLANK(Photo_selectionee),",
+              "    CALCULATE(",
+              "        MAX(Image_commerciale[Lien d'image]),",
+              "        Image_commerciale[Nom_commerciale] = Photo_selectionee",
+              "    ),",
+              "    MAXX(FILTER(Image_defaut, Image_defaut[Nom_commerciale] = \"Defaut\"), Image_defaut[Lien d'image])",
+              ")"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Produit",
+        "columns": [
+          {
+            "name": "id_produit",
+            "dataType": "double",
+            "sourceColumn": "id_produit",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "nom_produit",
+            "dataType": "string",
+            "sourceColumn": "nom_produit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type_prestation",
+            "dataType": "string",
+            "sourceColumn": "type_prestation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_produit_src",
+            "dataType": "int64",
+            "sourceColumn": "id_produit_src",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Categories_produit",
+            "dataType": "string",
+            "sourceColumn": "Categories_produit",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Produit",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [id_produit = number, nom_produit = text, type_prestation = text, id_produit_src = Int64.Type, Categories_produit = text], {",
+                "        {75, \"Licence annuelle\", \"Licence annuelle\", 40, \"All / Saleable / licence\"},",
+                "        {76, \"Déploiement logiciel\", \"Déploiement logiciel\", 41, \"All / Saleable / Services\"},",
+                "        {77, \"Reprise de donnée\", \"Reprise de donnée\", 43, \"All / Saleable / Services\"},",
+                "        {78, \"Développement spécifique\", \"Développement spécifique\", 44, \"All / Saleable / Services\"},",
+                "        {79, \"Coordination & gestion intégration\", \"Coordination & gestion intégration\", 42, \"All / Saleable / Services\"},",
+                "        {80, \"Parametrage logiciel\", \"Parametrage logiciel\", 45, \"All / Saleable / Services\"}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Statut_devis",
+        "columns": [
+          {
+            "name": "id_statut",
+            "dataType": "int64",
+            "sourceColumn": "id_statut",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "id_devis",
+            "dataType": "int64",
+            "sourceColumn": "id_devis",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "code_statut",
+            "dataType": "string",
+            "sourceColumn": "code_statut",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "libelle_statut",
+            "dataType": "string",
+            "sourceColumn": "libelle_statut",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Statut_devis",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [id_statut = Int64.Type, id_devis = Int64.Type, code_statut = text, libelle_statut = text], {",
+                "        {6348, 104, \"BRO\", \"Brouillon\"},",
+                "        {6349, 103, \"BRO\", \"Brouillon\"},",
+                "        {6350, 102, \"BRO\", \"Brouillon\"},",
+                "        {6351, 101, \"BRO\", \"Brouillon\"},",
+                "        {6352, 100, \"BRO\", \"Brouillon\"},",
+                "        {6353, 99, \"BRO\", \"Brouillon\"},",
+                "        {6354, 98, \"BRO\", \"Brouillon\"},",
+                "        {6355, 97, \"BRO\", \"Brouillon\"},",
+                "        {6356, 96, \"BRO\", \"Brouillon\"},",
+                "        {6357, 95, \"BRO\", \"Brouillon\"},",
+                "        {6358, 94, \"BRO\", \"Brouillon\"},",
+                "        {6359, 93, \"BRO\", \"Brouillon\"},",
+                "        {6360, 81, \"BRO\", \"Brouillon\"},",
+                "        {6361, 79, \"BRO\", \"Brouillon\"},",
+                "        {6362, 78, \"BRO\", \"Brouillon\"},",
+                "        {6363, 77, \"BRO\", \"Brouillon\"},",
+                "        {6364, 76, \"BRO\", \"Brouillon\"},",
+                "        {6365, 75, \"BRO\", \"Brouillon\"},",
+                "        {6366, 74, \"BRO\", \"Brouillon\"},",
+                "        {6367, 73, \"BRO\", \"Brouillon\"},",
+                "        {6368, 72, \"BRO\", \"Brouillon\"},",
+                "        {6369, 71, \"BRO\", \"Brouillon\"},",
+                "        {6370, 70, \"BRO\", \"Brouillon\"},",
+                "        {6371, 69, \"BRO\", \"Brouillon\"},",
+                "        {6372, 68, \"BRO\", \"Brouillon\"},",
+                "        {6373, 67, \"BRO\", \"Brouillon\"},",
+                "        {6374, 66, \"BRO\", \"Brouillon\"},",
+                "        {6375, 65, \"BRO\", \"Brouillon\"},",
+                "        {6376, 64, \"BRO\", \"Brouillon\"},",
+                "        {6377, 63, \"BRO\", \"Brouillon\"},",
+                "        {6378, 61, \"BRO\", \"Brouillon\"},",
+                "        {6379, 60, \"BRO\", \"Brouillon\"},",
+                "        {6380, 59, \"BRO\", \"Brouillon\"},",
+                "        {6381, 58, \"BRO\", \"Brouillon\"},",
+                "        {6382, 57, \"BRO\", \"Brouillon\"},",
+                "        {6383, 56, \"BRO\", \"Brouillon\"},",
+                "        {6384, 55, \"BRO\", \"Brouillon\"},",
+                "        {6385, 54, \"BRO\", \"Brouillon\"},",
+                "        {6386, 53, \"BRO\", \"Brouillon\"},",
+                "        {6387, 52, \"BRO\", \"Brouillon\"},",
+                "        {6388, 51, \"BRO\", \"Brouillon\"},",
+                "        {6389, 50, \"BRO\", \"Brouillon\"},",
+                "        {6390, 49, \"BRO\", \"Brouillon\"},",
+                "        {6391, 48, \"BRO\", \"Brouillon\"},",
+                "        {6392, 44, \"BRO\", \"Brouillon\"},",
+                "        {6393, 43, \"BRO\", \"Brouillon\"},",
+                "        {6394, 42, \"BRO\", \"Brouillon\"},",
+                "        {6395, 41, \"BRO\", \"Brouillon\"},",
+                "        {6396, 40, \"BRO\", \"Brouillon\"},",
+                "        {6397, 39, \"BRO\", \"Brouillon\"},",
+                "        {6398, 38, \"BRO\", \"Brouillon\"},",
+                "        {6399, 37, \"BRO\", \"Brouillon\"},",
+                "        {6400, 36, \"BRO\", \"Brouillon\"},",
+                "        {6401, 35, \"BRO\", \"Brouillon\"},",
+                "        {6402, 34, \"BRO\", \"Brouillon\"}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Nb_Devis_Brouillon",
+            "expression": [
+              "COALESCE(",
+              "    CALCULATE(",
+              "        COUNTROWS(Statut_devis),",
+              "        Statut_devis[libelle_statut] = \"Brouillon\"",
+              "    ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Nb_Devis_Accepté",
+            "expression": [
+              "COALESCE(",
+              "    CALCULATE(",
+              "        COUNTROWS(Statut_devis),",
+              "        Statut_devis[libelle_statut] = \"Accepté\"",
+              "    ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Nb_Devis_Annulé",
+            "expression": [
+              "COALESCE(",
+              "    CALCULATE(",
+              "        COUNTROWS(Statut_devis),",
+              "        Statut_devis[libelle_statut] = \"Annulé\"",
+              "    ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e5fbb762-18ec-57f6-98cb-503c91666cf6",
+        "fromTable": "Date",
+        "fromColumn": "id_devis",
+        "toTable": "Faits_devis",
+        "toColumn": "id_devis",
+        "fromCardinality": "one",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "a26c6893-18df-5710-b444-da64eb5ee8b0",
+        "fromTable": "Faits_devis",
+        "fromColumn": "id_produit",
+        "toTable": "Produit",
+        "toColumn": "id_produit"
+      },
+      {
+        "name": "3658a7d2-59c9-56e4-9935-722071c040c6",
+        "fromTable": "Commerciale",
+        "fromColumn": "nom_commercial",
+        "toTable": "Image_commerciale",
+        "toColumn": "Nom_commerciale",
+        "fromCardinality": "one",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "134d0fd6-4da2-5d00-b964-19716394e9de",
+        "fromTable": "Photo_commerciale",
+        "fromColumn": "Nom_commerciale",
+        "toTable": "Commerciale",
+        "toColumn": "nom_commercial",
+        "fromCardinality": "one",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "49cd7850-5d90-5f81-bcce-2a6e6aa6d5d7",
+        "fromTable": "Statut_devis",
+        "fromColumn": "id_statut",
+        "toTable": "Faits_devis",
+        "toColumn": "id_statut",
+        "fromCardinality": "one",
+        "crossFilteringBehavior": "bothDirections",
+        "isActive": false
+      },
+      {
+        "name": "2ffd02a0-1969-5b4c-8ffc-6c519135c57b",
+        "fromTable": "Faits_devis",
+        "fromColumn": "id_client",
+        "toTable": "Client",
+        "toColumn": "id_client"
+      },
+      {
+        "name": "70e18f22-d776-5d93-988d-0297f0f67587",
+        "fromTable": "Faits_devis",
+        "fromColumn": "id_commerciale",
+        "toTable": "Commerciale",
+        "toColumn": "id_commerciale"
+      },
+      {
+        "name": "5d7dd87f-bdb2-56b9-8a2d-e5b464ec447e",
+        "fromTable": "Statut_devis",
+        "fromColumn": "id_devis",
+        "toTable": "Date",
+        "toColumn": "id_devis",
+        "fromCardinality": "one",
+        "crossFilteringBehavior": "bothDirections"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
