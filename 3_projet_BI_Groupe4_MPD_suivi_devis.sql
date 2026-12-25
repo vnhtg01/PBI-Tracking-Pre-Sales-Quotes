@@ -2,14 +2,30 @@
 -- Please log an issue at https://github.com/pgadmin-org/pgadmin4/issues/new/choose if you find any bugs, including reproduction steps.
 BEGIN;
 
+-- Schémas
+CREATE SCHEMA IF NOT EXISTS dsid_dwh;
+CREATE SCHEMA IF NOT EXISTS dsid_wrk;
+
+-- ATTENTION : ce script supprime puis recrée les tables (les données sont perdues).
+-- La table de faits est supprimée en premier à cause des clés étrangères.
+DROP TABLE IF EXISTS dsid_dwh.faits_devis;
 DROP TABLE IF EXISTS dsid_dwh.client;
 DROP TABLE IF EXISTS dsid_dwh.commerciale;
 DROP TABLE IF EXISTS dsid_dwh.date;
-DROP TABLE IF EXISTS dsid_dwh.faits_devis;
 DROP TABLE IF EXISTS dsid_dwh.produit;
 DROP TABLE IF EXISTS dsid_dwh.statut_devis;
-DROP TABLE IF EXISTS dsid_wrk.suivi_devis_ods_ods;
-DROP TABLE IF EXISTS dsid_wrk.suivi_devis_staging_devis;
+DROP TABLE IF EXISTS dsid_wrk.suivi_devis_ods;
+DROP TABLE IF EXISTS dsid_wrk.suivi_devis_staging;
+
+-- Les séquences doivent exister avant les tables qui les utilisent.
+DROP SEQUENCE IF EXISTS dsid_dwh.client_id_surregatoire_client_seq;
+DROP SEQUENCE IF EXISTS dsid_dwh.commerciale_id_surregatoire_commerciale_seq;
+DROP SEQUENCE IF EXISTS dsid_dwh.produit_id_surregatoire_seq;
+DROP SEQUENCE IF EXISTS dsid_dwh.sqe_fait;
+CREATE SEQUENCE dsid_dwh.client_id_surregatoire_client_seq;
+CREATE SEQUENCE dsid_dwh.commerciale_id_surregatoire_commerciale_seq;
+CREATE SEQUENCE dsid_dwh.produit_id_surregatoire_seq;
+CREATE SEQUENCE dsid_dwh.sqe_fait;
 
 CREATE TABLE IF NOT EXISTS dsid_dwh.client
 (
@@ -191,21 +207,5 @@ ALTER TABLE IF EXISTS dsid_dwh.faits_devis
     REFERENCES dsid_dwh.statut_devis (id_statut) MATCH SIMPLE
     ON UPDATE NO ACTION
     ON DELETE NO ACTION;
-
-DROP SEQUENCE IF EXISTS dsid_dwh.client_id_surregatoire_client_seq;
-DROP SEQUENCE IF EXISTS dsid_dwh.commerciale_id_surregatoire_commerciale_seq;
-DROP SEQUENCE IF EXISTS dsid_dwh.date_id_date_seq;
-DROP SEQUENCE IF EXISTS dsid_dwh.faits_devis_id_statut_seq;
-DROP SEQUENCE IF EXISTS dsid_dwh.produit_id_surregatoire_seq;
-DROP SEQUENCE IF EXISTS dsid_dwh.sqe_fait;
-DROP SEQUENCE IF EXISTS dsid_dwh.statut_devis_id_statut_seq;
-
-CREATE SEQUENCE IF NOT EXISTS dsid_dwh.client_id_surregatoire_client_seq;
-CREATE SEQUENCE IF NOT EXISTS dsid_dwh.commerciale_id_surregatoire_commerciale_seq;
-CREATE SEQUENCE IF NOT EXISTS dsid_dwh.date_id_date_seq;
-CREATE SEQUENCE IF NOT EXISTS dsid_dwh.faits_devis_id_statut_seq;
-CREATE SEQUENCE IF NOT EXISTS dsid_dwh.produit_id_surregatoire_seq;
-CREATE SEQUENCE IF NOT EXISTS dsid_dwh.sqe_fait;
-CREATE SEQUENCE IF NOT EXISTS dsid_dwh.statut_devis_id_statut_seq;
 
 END;

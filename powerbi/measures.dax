@@ -1,0 +1,98 @@
+// Extrait du .pbix avec pbixray. Copie en lecture seule : le .pbix fait foi.
+
+// Table: Photo_commerciale
+Photo_commerciale =
+VAR Photo_selectionee = SELECTEDVALUE(Image_commerciale[Nom_commerciale])
+RETURN
+IF(
+    NOT ISBLANK(Photo_selectionee),
+    CALCULATE(
+        MAX(Image_commerciale[Lien d'image]),
+        Image_commerciale[Nom_commerciale] = Photo_selectionee
+    ),
+    MAXX(FILTER(Image_defaut, Image_defaut[Nom_commerciale] = "Defaut"), Image_defaut[Lien d'image])
+)
+
+// Table: Faits_devis
+Nombre_devis =
+COUNT('Faits_devis'[id_devis])
+
+// Table: Faits_devis
+Moyenne_devis =
+AVERAGE(Faits_devis[montant_total_ttc])
+
+// Table: Faits_devis
+Taux_Conversion_Client =
+VAR t = DIVIDE(
+    CALCULATE(COUNTROWS(Faits_devis), Statut_devis[libelle_statut] = "Accepté"),
+    CALCULATE(COUNTROWS(Faits_devis))
+)
+RETURN COALESCE(t, 0)
+
+// Table: Faits_devis
+Taux_Taxe_Moyenne =
+(SUM(Faits_devis[montant_total_ttc]) - SUM(Faits_devis[montant_total_ht]))/SUM(Faits_devis[montant_total_ttc])
+
+// Table: Date
+Delais_traitement_devis =
+IF(AVERAGE('Date'[date_de_validation]) - AVERAGE('Date'[date_de_creation]) < 1, "dans la journée", AVERAGE('Date'[date_de_validation]) - AVERAGE('Date'[date_de_creation]))
+
+// Table: Faits_devis
+Taux_Prospect =
+VAR t = DIVIDE(
+    CALCULATE(COUNTROWS(Faits_devis), Statut_devis[libelle_statut] = "Brouillon"),
+    CALCULATE(COUNTROWS(Faits_devis))
+)
+RETURN COALESCE(t, 0)
+
+// Table: Faits_devis
+Taux_NO_GO =
+VAR t = DIVIDE(
+    CALCULATE(COUNTROWS(Faits_devis), Statut_devis[libelle_statut] = "Annulé"),
+    CALCULATE(COUNTROWS(Faits_devis))
+)
+RETURN COALESCE(t, 0)
+
+// Table: Statut_devis
+Nb_Devis_Brouillon =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(Statut_devis),
+        Statut_devis[libelle_statut] = "Brouillon"
+    ),
+    0
+)
+
+// Table: Faits_devis
+CLV_estimation =
+CALCULATE(
+    SUM(Faits_devis[montant_total_ttc]),
+    Statut_devis[libelle_statut] = "Brouillon"
+)
+
+// Table: Statut_devis
+Nb_Devis_Accepté =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(Statut_devis),
+        Statut_devis[libelle_statut] = "Accepté"
+    ),
+    0
+)
+
+// Table: Statut_devis
+Nb_Devis_Annulé =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(Statut_devis),
+        Statut_devis[libelle_statut] = "Annulé"
+    ),
+    0
+)
+
+// Calculated table
+Photo_commerciale =
+UNION(
+    Image_commerciale,
+    Image_defaut
+)
